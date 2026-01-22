@@ -1,0 +1,72 @@
+{
+  "name": "sirv-rest-api-js",
+  "version": "1.0.0",
+  "description": "Official SDK for Sirv REST API - Works with JavaScript, Node.js, and TypeScript",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "browser": "dist/sirv.min.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "browser": "./dist/sirv.min.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "src/**/*"
+  ],
+  "scripts": {
+    "build": "npm run build:node && npm run build:browser",
+    "build:node": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "build:browser": "tsup src/browser.ts --format iife --global-name SirvClient --minify --outDir dist --out-extension .js=.min.js",
+    "prepublishOnly": "npm run build",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sirv/sirv-rest-api-js.git"
+  },
+  "keywords": [
+    "sirv",
+    "image",
+    "cdn",
+    "media",
+    "360",
+    "spin",
+    "zoom",
+    "api",
+    "rest",
+    "sdk",
+    "javascript",
+    "nodejs",
+    "typescript",
+    "browser",
+    "image-processing",
+    "image-optimization",
+    "media-management",
+    "digital-assets"
+  ],
+  "author": "Sirv <support@sirv.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/sirv/sirv-rest-api-js/issues"
+  },
+  "homepage": "https://sirv.com",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "form-data": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0"
+  }
+}
