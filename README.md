@@ -132,6 +132,9 @@ const sirv = new SirvClient({
 // Connect and obtain token (called automatically when needed)
 await sirv.connect();
 
+// Optional: Request a token with custom expiry time (5-604800 seconds)
+await sirv.connect(3600); // Token valid for 1 hour
+
 // Check if connected
 if (sirv.isConnected()) {
   console.log('Connected!');
@@ -140,6 +143,10 @@ if (sirv.isConnected()) {
 // Get current token
 const token = sirv.getAccessToken();
 ```
+
+The `connect()` method accepts an optional `expiresIn` parameter to customize token lifetime:
+- **Range**: 5 to 604800 seconds (7 days)
+- **Default**: 1200 seconds (20 minutes)
 
 ### Account API
 

@@ -6,7 +6,7 @@
   <title>Sirv REST API SDK Documentation</title>
   <style>
     :root {
-      --primary-color: #0066cc;
+      --primary-color: #327bba;
       --primary-dark: #004d99;
       --secondary-color: #28a745;
       --text-color: #333;
@@ -103,7 +103,7 @@
     }
 
     h2 {
-      color: var(--primary-color);
+      color: var(--text-color);
       font-size: 1.8rem;
       margin-bottom: 20px;
       padding-bottom: 10px;
@@ -530,9 +530,17 @@ main();</code></pre>
       <!-- Authentication -->
       <h3>Authentication</h3>
       <div class="api-method">
-        <h4>connect()</h4>
+        <h4>connect(expiresIn?)</h4>
         <p>Connects to Sirv API and obtains access token. Called automatically when needed.</p>
-        <pre><code>await sirv.connect();</code></pre>
+        <p><strong>Parameters:</strong></p>
+        <ul>
+          <li><code>expiresIn</code> (optional): Token expiry time in seconds (5-604800). Default is 1200 (20 minutes).</li>
+        </ul>
+        <pre><code>// Default token (20 minutes)
+await sirv.connect();
+
+// Custom expiry time (1 hour)
+await sirv.connect(3600);</code></pre>
       </div>
 
       <div class="api-method">

@@ -289,13 +289,21 @@ export class SirvClient {
 
   /**
    * Authenticate and obtain a bearer token
+   * @param expiresIn - Optional token expiry time in seconds (5-604800). Default is 1200 (20 minutes).
    * @returns Token response with token, expiration, and scopes
    */
-  async connect(): Promise<TokenResponse> {
-    const body = {
+  async connect(expiresIn?: number): Promise<TokenResponse> {
+    const body: Record<string, unknown> = {
       clientId: this.config.clientId,
       clientSecret: this.config.clientSecret,
     };
+
+    if (expiresIn !== undefined) {
+      if (expiresIn < 5 || expiresIn > 604800) {
+        throw new SirvApiError('expiresIn must be between 5 and 604800 seconds', 400);
+      }
+      body.expiresIn = expiresIn;
+    }
 
     let data: TokenResponse;
 
