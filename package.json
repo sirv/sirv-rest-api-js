@@ -21,7 +21,7 @@
   "scripts": {
     "build": "npm run build:node && npm run build:browser",
     "build:node": "tsup src/index.ts --format cjs,esm --dts --clean",
-    "build:browser": "tsup src/browser.ts --format iife --global-name SirvClient --minify --outDir dist --out-extension .js=.min.js",
+    "build:browser": "tsup src/browser.ts --format iife --global-name Sirv --minify --outDir dist && mv dist/browser.global.js dist/sirv.min.js",
     "prepublishOnly": "npm run build",
     "test": "jest",
     "lint": "eslint src/**/*.ts",
@@ -65,7 +65,10 @@
     "form-data": "^4.0.0"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.10.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
     "tsup": "^8.0.0",
     "typescript": "^5.3.0"
   }

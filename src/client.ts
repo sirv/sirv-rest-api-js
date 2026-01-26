@@ -237,7 +237,7 @@ export class SirvClient {
     }
 
     try {
-      const response = await this.axios.request<T>(requestConfig);
+      const response = await this.axios.request(requestConfig);
       return response.data;
     } catch (error: any) {
       if (error.response) {

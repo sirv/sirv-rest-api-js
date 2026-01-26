@@ -12,7 +12,9 @@
       padding: 20px;
       line-height: 1.6;
     }
-    h1 { color: #0066cc; }
+    h1 { color: #000000; }
+    h2, h3, h4 { color: #000000; }
+    a { color: #327bba; }
     .card {
       background: #f8f9fa;
       border: 1px solid #e1e4e8;
@@ -33,13 +35,13 @@
     }
     input { width: 100%; box-sizing: border-box; }
     button {
-      background: #0066cc;
+      background: #327bba;
       color: white;
       border: none;
       cursor: pointer;
       margin: 5px 5px 5px 0;
     }
-    button:hover { background: #004d99; }
+    button:hover { background: #2a6a9e; }
     button:disabled { background: #ccc; cursor: not-allowed; }
     #output {
       background: #1e1e1e;
@@ -92,10 +94,8 @@
   </div>
 
   <!-- Include the Sirv SDK -->
-  <script src="https://unpkg.com/sirv-rest-api-js/dist/sirv.min.js"></script>
-
-  <!-- For local development, use: -->
-  <!-- <script src="../dist/sirv.min.js"></script> -->
+  <!-- For production, use: <script src="https://unpkg.com/sirv-rest-api-js/dist/sirv.min.js"></script> -->
+  <script src="../dist/sirv.min.js"></script>
 
   <script>
     let sirv = null;

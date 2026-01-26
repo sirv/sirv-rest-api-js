@@ -1,8 +1,15 @@
 /**
  * Sirv REST API SDK - Browser Entry Point
- * This file is used to build the UMD/IIFE bundle for browsers
+ * This file is used to build the IIFE bundle for browsers
  */
 
-export { SirvClient as default } from './client';
-export { SirvClient } from './client';
-export { SirvApiError } from './types';
+import { SirvClient } from './client';
+import { SirvApiError } from './types';
+
+// For IIFE builds, explicitly assign to window
+if (typeof window !== 'undefined') {
+  (window as any).SirvClient = SirvClient;
+  (window as any).SirvApiError = SirvApiError;
+}
+
+export { SirvClient, SirvApiError };
