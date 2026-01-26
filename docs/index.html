@@ -310,7 +310,7 @@
 <body>
   <header>
     <div class="container">
-      <h1>sirv-rest-api-js</h1>
+      <h1>@sirv/rest-api-js</h1>
       <p>Official SDK for the Sirv REST API</p>
       <div style="margin-top: 20px;">
         <span class="badge">JavaScript</span>
@@ -368,13 +368,13 @@
       <h2>Installation</h2>
 
       <h3>npm</h3>
-      <pre><code>npm install sirv-rest-api-js</code></pre>
+      <pre><code>npm install @sirv/rest-api-js</code></pre>
 
       <h3>yarn</h3>
-      <pre><code>yarn add sirv-rest-api-js</code></pre>
+      <pre><code>yarn add @sirv/rest-api-js</code></pre>
 
       <h3>CDN (Browser)</h3>
-      <pre><code>&lt;script src="https://unpkg.com/sirv-rest-api-js/dist/sirv.min.js"&gt;&lt;/script&gt;</code></pre>
+      <pre><code>&lt;script src="https://unpkg.com/@sirv/rest-api-js/dist/sirv.min.js"&gt;&lt;/script&gt;</code></pre>
     </section>
 
     <!-- Quick Start -->
@@ -389,7 +389,7 @@
         </div>
 
         <div id="browser" class="tab-content active">
-          <pre><code>&lt;script src="https://unpkg.com/sirv-rest-api-js/dist/sirv.min.js"&gt;&lt;/script&gt;
+          <pre><code>&lt;script src="https://unpkg.com/@sirv/rest-api-js/dist/sirv.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;
 const sirv = new SirvClient({
   clientId: 'your-client-id',
@@ -405,7 +405,7 @@ sirv.connect().then(() => {
         </div>
 
         <div id="nodejs" class="tab-content">
-          <pre><code>const { SirvClient } = require('sirv-rest-api-js');
+          <pre><code>const { SirvClient } = require('@sirv/rest-api-js');
 
 const sirv = new SirvClient({
   clientId: process.env.SIRV_CLIENT_ID,
@@ -426,7 +426,7 @@ main();</code></pre>
         </div>
 
         <div id="typescript" class="tab-content">
-          <pre><code>import { SirvClient, AccountInfo, SearchResult } from 'sirv-rest-api-js';
+          <pre><code>import { SirvClient, AccountInfo, SearchResult } from '@sirv/rest-api-js';
 
 const client = new SirvClient({
   clientId: process.env.SIRV_CLIENT_ID!,
@@ -905,7 +905,7 @@ await sirv.deletePointOfInterest('/spins/product.spin', 'Feature 1');</code></pr
     <section id="error-handling">
       <h2>Error Handling</h2>
 
-      <pre><code>import { SirvApiError } from 'sirv-rest-api-js';
+      <pre><code>import { SirvApiError } from '@sirv/rest-api-js';
 
 try {
   await sirv.uploadFile('/images/photo.jpg', file);
@@ -954,7 +954,7 @@ try {
   StorageStats,
   // Errors
   SirvApiError
-} from 'sirv-rest-api-js';</code></pre>
+} from '@sirv/rest-api-js';</code></pre>
     </section>
 
     <!-- Getting Credentials -->
@@ -982,7 +982,7 @@ try {
         <a href="https://sirv.com" target="_blank">Sirv Website</a> &bull;
         <a href="https://apidocs.sirv.com" target="_blank">API Documentation</a> &bull;
         <a href="https://sirv.com/help" target="_blank">Help Center</a> &bull;
-        <a href="https://github.com/sirv/sirv-rest-api-js" target="_blank">GitHub</a>
+        <a href="https://github.com/sirv/@sirv/rest-api-js" target="_blank">GitHub</a>
       </p>
       <p style="margin-top: 10px;">MIT License</p>
     </div>

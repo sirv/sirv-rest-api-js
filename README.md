@@ -1,4 +1,4 @@
-# sirv-rest-api-js
+# @sirv/rest-api-js
 
 Official SDK for the [Sirv REST API](https://apidocs.sirv.com/). Works with JavaScript, Node.js, and TypeScript for image management, 360 spins, CDN delivery, and more.
 
@@ -14,19 +14,19 @@ Official SDK for the [Sirv REST API](https://apidocs.sirv.com/). Works with Java
 ## Installation
 
 ```bash
-npm install sirv-rest-api-js
+npm install @sirv/rest-api-js
 ```
 
 Or with yarn:
 
 ```bash
-yarn add sirv-rest-api-js
+yarn add @sirv/rest-api-js
 ```
 
 ### CDN (Browser)
 
 ```html
-<script src="https://unpkg.com/sirv-rest-api-js/dist/sirv.min.js"></script>
+<script src="https://unpkg.com/@sirv/rest-api-js/dist/sirv.min.js"></script>
 ```
 
 ## Quick Start
@@ -34,7 +34,7 @@ yarn add sirv-rest-api-js
 ### JavaScript (Browser)
 
 ```html
-<script src="https://unpkg.com/sirv-rest-api-js/dist/sirv.min.js"></script>
+<script src="https://unpkg.com/@sirv/rest-api-js/dist/sirv.min.js"></script>
 <script>
 const sirv = new SirvClient({
   clientId: 'your-client-id',
@@ -52,7 +52,7 @@ sirv.connect().then(() => {
 ### Node.js
 
 ```javascript
-const { SirvClient } = require('sirv-rest-api-js');
+const { SirvClient } = require('@sirv/rest-api-js');
 
 const sirv = new SirvClient({
   clientId: process.env.SIRV_CLIENT_ID,
@@ -75,7 +75,7 @@ main();
 ### TypeScript
 
 ```typescript
-import { SirvClient, AccountInfo, SearchResult } from 'sirv-rest-api-js';
+import { SirvClient, AccountInfo, SearchResult } from '@sirv/rest-api-js';
 
 const client = new SirvClient({
   clientId: process.env.SIRV_CLIENT_ID!,
@@ -401,7 +401,7 @@ const storageStats = await sirv.getStorageStats({
 ## Error Handling
 
 ```javascript
-import { SirvApiError } from 'sirv-rest-api-js';
+import { SirvApiError } from '@sirv/rest-api-js';
 
 try {
   await sirv.uploadFile('/images/photo.jpg', file);
@@ -449,7 +449,7 @@ import {
   StorageStats,
   // Errors
   SirvApiError
-} from 'sirv-rest-api-js';
+} from '@sirv/rest-api-js';
 ```
 
 ## Requirements
@@ -478,4 +478,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 - [Sirv Website](https://sirv.com)
 - [API Documentation](https://apidocs.sirv.com)
 - [Help Center](https://sirv.com/help)
-- [GitHub Repository](https://github.com/sirv/sirv-rest-api-js)
+- [GitHub Repository](https://github.com/sirv/@sirv/rest-api-js)

@@ -1,5 +1,5 @@
 {
-  "name": "sirv-rest-api-js",
+  "name": "@sirv/rest-api-js",
   "version": "1.0.0",
   "description": "Official SDK for Sirv REST API - Works with JavaScript, Node.js, and TypeScript",
   "main": "dist/index.js",
