@@ -473,14 +473,41 @@ export class SirvClient {
    * Search files
    */
   async searchFiles(params: SearchParams): Promise<SearchResult> {
-    return this.request<SearchResult>('POST', '/v2/files/search', params);
+    const raw = await this.request<any>('POST', '/v2/files/search', params);
+    return this.transformSearchResult(raw);
   }
 
   /**
    * Continue paginated search
    */
   async scrollSearch(scrollId: string): Promise<SearchResult> {
-    return this.request<SearchResult>('POST', '/v2/files/search/scroll', { scrollId });
+    const raw = await this.request<any>('POST', '/v2/files/search/scroll', { scrollId });
+    return this.transformSearchResult(raw);
+  }
+
+  /**
+   * Transform Elasticsearch-style search response to our format
+   */
+  private transformSearchResult(raw: any): SearchResult {
+    const hits: FileInfo[] = (raw.hits || []).map((hit: any) => {
+      const source = hit._source || hit;
+      return {
+        filename: source.filename,
+        dirname: source.dirname,
+        basename: source.basename,
+        isDirectory: source.isDirectory,
+        size: source.size,
+        ctime: source.ctime,
+        mtime: source.mtime,
+        contentType: source.contentType,
+        meta: source.meta,
+      };
+    });
+    return {
+      hits,
+      total: typeof raw.total === 'object' ? raw.total.value : raw.total,
+      scrollId: raw.scrollId,
+    };
   }
 
   /**
