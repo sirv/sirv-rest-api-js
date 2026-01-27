@@ -1,6 +1,6 @@
 {
   "name": "@sirv/rest-api-js",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official SDK for Sirv REST API - Works with JavaScript, Node.js, and TypeScript",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
