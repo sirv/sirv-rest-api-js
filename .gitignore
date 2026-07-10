@@ -29,6 +29,9 @@ coverage/
 .env.local
 .env.*.local
 
+# npm auth tokens
+.npmrc
+
 # TypeScript cache
 *.tsbuildinfo
 
